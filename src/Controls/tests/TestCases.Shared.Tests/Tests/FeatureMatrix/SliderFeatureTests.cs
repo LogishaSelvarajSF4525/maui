@@ -132,6 +132,7 @@ namespace Microsoft.Maui.TestCases.Tests
 			App.WaitForElementTillPageNavigationSettled("SliderControl");
 			Assert.That(App.FindElement("MaximumValueLabel").GetText(), Is.EqualTo("25.00"));
 		}
+
 		[Test, Order(9)]
 		public void Slider_ValueAboveMaximum_CheckMaximumLabel()
 		{
