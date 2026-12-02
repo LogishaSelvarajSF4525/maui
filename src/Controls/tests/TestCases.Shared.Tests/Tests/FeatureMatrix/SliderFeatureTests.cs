@@ -1110,5 +1110,26 @@ namespace Microsoft.Maui.TestCases.Tests
 			VerifyScreenshot($"Slider_VerticalOptions{verticalOption}_VerifyVisualState",
 				tolerance: 0.5, retryTimeout: TimeSpan.FromSeconds(2));
 		}
+
+		[Test, Order(73)]
+		public void Slider_BackgroundColorCanBeResetToDefault()
+		{
+			App.WaitForElement("Options");
+			App.Tap("Options");
+			App.WaitForElement("BackgroundColorLightBlueButton");
+			App.Tap("BackgroundColorLightBlueButton");
+			App.WaitForElement("Apply");
+			App.Tap("Apply");
+			App.WaitForElementTillPageNavigationSettled("SliderControl");
+			App.WaitForElement("Options");
+			App.Tap("Options");
+			App.WaitForElement("BackgroundColorDefaultButton");
+			App.Tap("BackgroundColorDefaultButton");
+			App.WaitForElement("Apply");
+			App.Tap("Apply");
+			App.WaitForElementTillPageNavigationSettled("SliderControl");
+			VerifyScreenshot("Slider_BackgroundColorCanBeResetToDefault_VerifyVisualState",
+				tolerance: 0.5, retryTimeout: TimeSpan.FromSeconds(2));
+		}
 	}
 }

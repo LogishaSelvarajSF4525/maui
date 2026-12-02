@@ -73,6 +73,17 @@ namespace Maui.Controls.Sample
 			else if (button.Text == "Light Blue")
 				_viewModel.BackgroundColor = Colors.LightBlue;
 		}
+
+		// Clears every color on the current Slider instance so tests can verify that the
+		// native control restores its platform default appearance when a color is set back to null.
+		private void ResetAllColorsButton_Clicked(object sender, EventArgs e)
+		{
+			_viewModel.ThumbColor = null;
+			_viewModel.MinTrackColor = null;
+			_viewModel.MaxTrackColor = null;
+			_viewModel.BackgroundColor = null;
+		}
+
 		private void ThumbColorButton_Clicked(object sender, EventArgs e)
 		{
 			var button = (Button)sender;

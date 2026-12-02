@@ -797,5 +797,26 @@ public class Material3SliderFeatureTests : _GalleryUITest
 		DragSlider(10, 60);
 		App.WaitForTextToBePresentInElement("ValueChangedEventStatus", "Raised");
 	}
+
+	[Test, Order(35)]
+	public void Material3Slider_BackgroundColorCanBeResetToDefault()
+		{
+			App.WaitForElement("Options");
+			App.Tap("Options");
+			App.WaitForElement("BackgroundColorLightBlueButton");
+			App.Tap("BackgroundColorLightBlueButton");
+			App.WaitForElement("Apply");
+			App.Tap("Apply");
+			App.WaitForElementTillPageNavigationSettled("SliderGrid");
+			App.WaitForElement("Options");
+			App.Tap("Options");
+			App.WaitForElement("BackgroundColorDefaultButton");
+			App.Tap("BackgroundColorDefaultButton");
+			App.WaitForElement("Apply");
+			App.Tap("Apply");
+			App.WaitForElementTillPageNavigationSettled("SliderGrid");
+			VerifyScreenshot("Material3Slider_BackgroundColorCanBeResetToDefault_VerifyVisualState",
+				tolerance: 0.5, retryTimeout: TimeSpan.FromSeconds(2));
+		}
 }
 #endif
