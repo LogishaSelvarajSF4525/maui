@@ -86,8 +86,9 @@
       <StackLayout Orientation="Horizontal" Spacing="3">
         <Button Text="Gray" BackgroundColor="Gray" TextColor="White" Clicked="BackgroundColorButton_Clicked" AutomationId="BackgroundColorGrayButton" FontSize="11"/>
         <Button Text="Light Blue" BackgroundColor="LightBlue" TextColor="Black" Clicked="BackgroundColorButton_Clicked" AutomationId="BackgroundColorLightBlueButton" FontSize="11"/>
+        <Button Text="Default" Clicked="ResetAllColorsButton_Clicked" AutomationId="BackgroundColorDefaultButton" HorizontalOptions="Start" FontSize="11"/>
       </StackLayout>
-      <Button Text="Default Colors" Clicked="ResetAllColorsButton_Clicked" AutomationId="ResetAllColorsButton" HorizontalOptions="Start" FontSize="11"/>
+      
       <!-- Thumb Image Source -->
       <Label Text="Thumb Image:" />
       <StackLayout Orientation="Horizontal" Spacing="3">
